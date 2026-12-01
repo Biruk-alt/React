@@ -5,14 +5,16 @@ const initialExpenses = [];
 
 export default function App() {
   const [amount, setAmount] = useState(0);
-  const [totalSpent, setTotalSpent] = useState(0);
   const [monthlyBudget, setMonthlyBudget] = useState("");
   const [expenses, setExpenses] = useState(initialExpenses);
 
+  const totalSpent = expenses.reduce(
+    (total, expense) => total + expense.amount,
+    0,
+  );
+
   function handleAddExpenseSubmit(e) {
     e.preventDefault();
-
-    setTotalSpent((prevTotal) => prevTotal + amount);
   }
 
   return (
@@ -50,18 +52,12 @@ function MonthlyBudget({
   monthlyBudget,
   setMonthlyBudget,
 }) {
-  function handleSubmit(e) {
-    e.preventDefault();
-
-    setMonthlyBudget(monthlyBudget);
-  }
-
   return (
     <div className="monthly-budget">
       <div>
         <h2>Monthly Budget</h2>
 
-        <form className="budget-form" onSubmit={handleSubmit}>
+        <form className="budget-form">
           <label>Set Budget</label>
           <input
             type="text"
@@ -175,10 +171,10 @@ function ExpenseList({ expenses, setExpenses }) {
 }
 
 function Expense({ expenses, setExpenses }) {
-  const [selectedExpense, setSelectedExpense] = useState(null);
-
   function handleClick(selectedExpense) {
-    setExpenses(expenses.filter((expense) => expense.id != selectedExpense.id));
+    setExpenses(
+      expenses.filter((expense) => expense.id !== selectedExpense.id),
+    );
   }
 
   return (
