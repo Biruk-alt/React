@@ -71,6 +71,7 @@ export default function App() {
         <FormSplitBill
           onSubmitSplitBill={handleSubmitSplitBill}
           selectedFriend={selectedFriend}
+          key={selectedFriend.id}
         />
       )}
     </div>
